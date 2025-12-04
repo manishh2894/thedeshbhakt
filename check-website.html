@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Website Check</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        .section { background: white; padding: 20px; margin: 10px 0; border-radius: 8px; }
+        .success { border-left: 4px solid #22c55e; }
+        .error { border-left: 4px solid #ef4444; }
+        button { background: #6366f1; color: white; border: none; padding: 10px 20px; margin: 5px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Website Health Check</h1>
+    
+    <div class="section">
+        <h2>Opening main website...</h2>
+        <p>Click below to open different versions:</p>
+        <button onclick="window.open('index.html', '_blank')">Open Main Site</button>
+        <button onclick="window.open('simple.html', '_blank')">Open Simple Version (NEW)</button>
+    </div>
+    
+    <div class="section">
+        <h2>Common Issues:</h2>
+        <ul>
+            <li>✅ Scripts loading in wrong order</li>
+            <li>✅ Too many features causing conflicts</li>
+            <li>✅ Dark mode not toggling</li>
+            <li>✅ Videos not appearing</li>
+        </ul>
+        <p><strong>Solution:</strong> Creating a clean, simplified version that definitely works!</p>
+    </div>
+</body>
+</html>

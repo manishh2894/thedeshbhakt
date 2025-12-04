@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - The Deshbhakt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .status {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success { border-left: 4px solid #22c55e; }
+        .error { border-left: 4px solid #ef4444; }
+        .loading { border-left: 4px solid #3b82f6; }
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 YouTube API Connection Test</h1>
+    
+    <div id="status" class="status loading">
+        <h3>⏳ Testing API Connection...</h3>
+        <p>Please wait while we verify the YouTube API setup.</p>
+    </div>
+    
+    <div id="results"></div>
+    
+    <button onclick="testAPI()">Test Again</button>
+    
+    <script src="config.js"></script>
+    <script src="youtube-api.js"></script>
+    <script>
+        async function testAPI() {
+            const statusDiv = document.getElementById('status');
+            const resultsDiv = document.getElementById('results');
+            
+            statusDiv.className = 'status loading';
+            statusDiv.innerHTML = '<h3>⏳ Testing API Connection...</h3><p>Fetching data from YouTube...</p>';
+            resultsDiv.innerHTML = '';
+            
+            try {
+                const api = new YouTubeAPI();
+                const stats = await api.getChannelStats();
+                
+                if (stats && stats.subscribers > 0) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        <h3>✅ API Connection Successful!</h3>
+                        <p>Successfully connected to YouTube API and fetched channel data.</p>
+                    `;
+                    
+                    resultsDiv.innerHTML = `
+                        <div class="status">
+                            <h3>📊 Channel Statistics:</h3>
+                            <pre>${JSON.stringify(stats, null, 2)}</pre>
+                        </div>
+                        <div class="status success">
+                            <h3>🎉 Ready to Use!</h3>
+                            <p>Your main website will now show:</p>
+                            <ul>
+                                <li>✅ Real-time subscriber count: <strong>${api.formatNumber(stats.subscribers)}</strong></li>
+                                <li>✅ Real-time view count: <strong>${api.formatNumber(stats.views)}</strong></li>
+                                <li>✅ Real-time video count: <strong>${stats.videos}</strong></li>
+                                <li>✅ All YouTube videos with thumbnails</li>
+                                <li>✅ Click to watch on YouTube</li>
+                            </ul>
+                            <p><a href="index.html" style="color: #6366f1; font-weight: bold;">→ Go to Main Website</a></p>
+                        </div>
+                    `;
+                } else {
+                    throw new Error('Invalid data received');
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `
+                    <h3>❌ API Connection Failed</h3>
+                    <p>Error: ${error.message}</p>
+                    <h4>Possible Solutions:</h4>
+                    <ol>
+                        <li>Check if the API key is correct in config.js</li>
+                        <li>Make sure YouTube Data API v3 is enabled in Google Cloud Console</li>
+                        <li>Verify there are no quota limits reached</li>
+                        <li>Wait a few minutes if you just created the API key</li>
+                    </ol>
+                `;
+                
+                resultsDiv.innerHTML = `
+                    <div class="status">
+                        <h3>🔍 Debug Information:</h3>
+                        <pre>${JSON.stringify({
+                            apiKey: CONFIG.YOUTUBE_API_KEY.substring(0, 10) + '...',
+                            channelId: CONFIG.CHANNEL_ID,
+                            error: error.message
+                        }, null, 2)}</pre>
+                    </div>
+                `;
+            }
+        }
+        
+        // Auto-test on load
+        testAPI();
+    </script>
+</body>
+</html>

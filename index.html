@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Deshbhakt - Political Satirist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                        color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                        border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafafa;
+            color: #1e293b;
+        }
+        
+        /* Better light mode colors */
+        body:not(.dark-mode) {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8fafc 100%);
+        }
+        
+        body:not(.dark-mode) .bg-white {
+            background-color: #ffffff;
+        }
+        
+        body:not(.dark-mode) .text-gray-700 {
+            color: #374151;
+        }
+        
+        body:not(.dark-mode) .text-gray-600 {
+            color: #4b5563;
+        }
+        
+        body:not(.dark-mode) .text-gray-800 {
+            color: #1f2937;
+        }
+        
+        /* Softer shadows for light mode */
+        body:not(.dark-mode) .shadow-xl {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.06), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+        }
+        
+        body:not(.dark-mode) .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+        }
+        
+        /* Better card backgrounds in light mode */
+        body:not(.dark-mode) .bg-gray-50 {
+            background-color: #f9fafb;
+        }
+        
+        body:not(.dark-mode) .card-hover:hover {
+            box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.15);
+        }
+        
+        /* Simplified color palette */
+        :root {
+            --primary-color: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --text-dark: #1e293b;
+            --text-medium: #64748b;
+            --text-light: #94a3b8;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+        }
+        
+        /* Dark Mode Styles - Softer */
+        body.dark-mode {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .bg-white {
+            background-color: #1e293b !important;
+        }
+        
+        body.dark-mode .bg-gray-50 {
+            background-color: #0f172a !important;
+        }
+        
+        body.dark-mode .text-gray-700,
+        body.dark-mode .text-gray-800 {
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode .text-gray-600 {
+            color: #cbd5e1 !important;
+        }
+        
+        body.dark-mode .bg-gray-900 {
+            background-color: #020617 !important;
+        }
+        
+        body.dark-mode .border-gray-200,
+        body.dark-mode .border-gray-800 {
+            border-color: #334155 !important;
+        }
+        
+        body.dark-mode .shadow-xl,
+        body.dark-mode .shadow-lg {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2) !important;
+        }
+        
+        /* MINIMAL gradient backgrounds */
+        .gradient-bg {
+            background: #ffffff;
+        }
+        
+        body.dark-mode .gradient-bg {
+            background: #0f172a;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Subtle hero title styling */
+        .hero-title {
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        
+        body.dark-mode .hero-title {
+            text-shadow: 0 2px 20px rgba(99, 102, 241, 0.2);
+        }
+        
+        /* Soothing card hover with zoom */
+        .card-hover {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        body.dark-mode .card-hover:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Stat cards zoom effect */
+        .stat-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: visible;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 100%);
+            z-index: -1;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-15px) scale(1.08);
+            box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.4), 0 0 50px rgba(255,255,255,0.15);
+        }
+        
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+        
+        .stat-card:hover i {
+            transform: scale(1.25) rotate(5deg);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Membership cards zoom */
+        .membership-card {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .membership-card:hover {
+            transform: scale(1.03) translateY(-5px);
+        }
+        
+        /* Button zoom effects */
+        a, button {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        a:hover, button:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Softer shadows */
+        .shadow-xl {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+        }
+        
+        .shadow-2xl {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+        }
+        
+        .pulse-animation {
+            animation: gentlePulse 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        
+        .logo-placeholder {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .logo-placeholder:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Softer Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                transform: translateY(-10px) scale(1.02);
+            }
+        }
+        
+        @keyframes gentlePulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.02);
+            }
+        }
+        
+        @keyframes bounceSlow {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes pulseSlow {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+        
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Theme Toggle Button Styles */
+        .theme-toggle-btn {
+            background-color: #e5e7eb;
+            border: none;
+            outline: none;
+        }
+        
+        .theme-toggle-btn:hover {
+            background-color: #d1d5db;
+        }
+        
+        body.dark-mode .theme-toggle-btn {
+            background-color: #374151;
+        }
+        
+        body.dark-mode .theme-toggle-btn:hover {
+            background-color: #4b5563;
+        }
+        
+        .theme-toggle-icon-sun {
+            display: inline-block;
+        }
+        
+        .theme-toggle-icon-moon {
+            display: none;
+        }
+        
+        body.dark-mode .theme-toggle-icon-sun {
+            display: none;
+        }
+        
+        body.dark-mode .theme-toggle-icon-moon {
+            display: inline-block;
+        }
+        
+        /* Photo Frame Styles */
+        .photo-frame-container {
+            perspective: 1000px;
+        }
+        
+        .photo-frame-container:hover img {
+            transform: scale(1.05);
+        }
+        
+        .photo-frame-container img {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .animate-spin-slow {
+            animation: spin-slow 20s linear infinite;
+        }
+        
+        .delay-150 {
+            animation-delay: 0.15s;
+        }
+        
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+        
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInFromBottom {
+            from {
+                opacity: 0;
+                transform: translateY(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes rotateIn {
+            from {
+                opacity: 0;
+                transform: rotate(-180deg) scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+        }
+        
+        @keyframes flipIn {
+            from {
+                opacity: 0;
+                transform: perspective(400px) rotateY(90deg);
+            }
+            to {
+                opacity: 1;
+                transform: perspective(400px) rotateY(0deg);
+            }
+        }
+        
+        @keyframes zoomInRotate {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        @keyframes wave {
+            0%, 100% {
+                transform: translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateX(5px) rotate(5deg);
+            }
+            75% {
+                transform: translateX(-5px) rotate(-5deg);
+            }
+        }
+        
+        /* Softer Animation Classes */
+        .animate-fade-in-up {
+            animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-slide-in-left {
+            animation: slideInLeft 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-slide-in-right {
+            animation: slideInRight 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-scale-in {
+            animation: scaleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-gentle-pulse {
+            animation: gentlePulse 3s ease-in-out infinite;
+        }
+        
+        .animate-bounce-slow {
+            animation: bounceSlow 3s ease-in-out infinite;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulseSlow 4s ease-in-out infinite;
+        }
+        
+        .animate-spin-slow {
+            animation: spinSlow 12s linear infinite;
+        }
+        
+        .animate-slide-in-left-delayed {
+            animation: slideInFromLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-slide-in-right-delayed {
+            animation: slideInFromRight 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-slide-in-bottom {
+            animation: slideInFromBottom 1s ease-out;
+        }
+        
+        .animate-rotate-in {
+            animation: rotateIn 1s ease-out;
+        }
+        
+        .animate-flip-in {
+            animation: flipIn 0.8s ease-out;
+        }
+        
+        .animate-zoom-rotate {
+            animation: zoomInRotate 0.8s ease-out;
+        }
+        
+        .animate-wave {
+            animation: wave 2s ease-in-out infinite;
+        }
+        
+        /* Shine effect */
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shine-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        .delay-100 {
+            animation-delay: 0.15s;
+        }
+        
+        .delay-200 {
+            animation-delay: 0.3s;
+        }
+        
+        .delay-300 {
+            animation-delay: 0.45s;
+        }
+        
+        .delay-400 {
+            animation-delay: 0.6s;
+        }
+        
+        .delay-500 {
+            animation-delay: 0.75s;
+        }
+        
+        /* Softer stagger animations for cards */
+        .stat-card:nth-child(1) { animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both; }
+        .stat-card:nth-child(2) { animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both; }
+        .stat-card:nth-child(3) { animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.45s both; }
+        .stat-card:nth-child(4) { animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both; }
+        
+        .membership-card:nth-child(1) { animation: scaleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both; }
+        .membership-card:nth-child(2) { animation: scaleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both; }
+        .membership-card:nth-child(3) { animation: scaleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.45s both; }
+        .membership-card:nth-child(4) { animation: scaleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both; }
+        .membership-card:nth-child(5) { animation: scaleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.75s both; }
+        
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 8px 0;
+            z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        body.dark-mode .bottom-nav {
+            background: rgba(30, 41, 59, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 12px;
+            text-decoration: none;
+            color: #64748b;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            flex: 1;
+            max-width: 120px;
+        }
+        
+        .bottom-nav-item:hover,
+        .bottom-nav-item.active {
+            color: #6366f1;
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        body.dark-mode .bottom-nav-item {
+            color: #94a3b8;
+        }
+        
+        body.dark-mode .bottom-nav-item:hover,
+        body.dark-mode .bottom-nav-item.active {
+            color: #818cf8;
+            background: rgba(129, 140, 248, 0.2);
+        }
+        
+        .bottom-nav-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        .bottom-nav-item span {
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        /* Add padding to body to prevent content from being hidden behind bottom nav */
+        body {
+            padding-bottom: 70px;
+        }
+        
+        @media (max-width: 768px) {
+            .bottom-nav {
+                display: flex;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .bottom-nav {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .membership-grid {
+                grid-template-columns: 1fr;
+            }
+            .membership-card {
+                transform: none !important;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .membership-card.scale-105 {
+                transform: scale(1);
+            }
+        }
+        
+        .membership-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .membership-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        /* Softer scroll animations */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .scroll-animate.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Progress bar on scroll */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: #6366f1;
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.1s ease-out;
+        }
+        
+        /* Parallax effect */
+        .parallax {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Tilt effect on cards */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Ripple effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .ripple:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Typewriter effect */
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: currentColor }
+        }
+        
+        
+        /* Cleaner sections - removed decorative elements */
+        
+        /* Navigation menu animations */
+        .nav-link {
+            padding: 0.5rem 1rem;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            transform: translateX(-50%);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Mobile menu slide animation */
+        .mobile-menu-item {
+            animation: slideInFromLeft 0.4s ease-out backwards;
+        }
+        
+        .mobile-menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .mobile-menu-item:nth-child(2) { animation-delay: 0.2s; }
+        .mobile-menu-item:nth-child(3) { animation-delay: 0.3s; }
+        .mobile-menu-item:nth-child(4) { animation-delay: 0.4s; }
+        
+        /* Active navigation indicator */
+        .active-nav {
+            color: #6366f1 !important;
+        }
+        
+        body.dark-mode .active-nav {
+            color: #818cf8 !important;
+        }
+        
+        /* Smooth icon transitions */
+        .nav-link i {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Video card styles */
+        .video-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        body.dark-mode .video-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Line clamp for video titles */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        /* Real-time indicator */
+        .live-indicator {
+            position: relative;
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+        
+        /* Loading skeleton animation */
+        @keyframes skeleton-loading {
+            0% {
+                background-position: -200px 0;
+            }
+            100% {
+                background-position: calc(200px + 100%) 0;
+            }
+        }
+        
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200px 100%;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+        
+        /* Image zoom on hover */
+        img {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Softer background colors */
+        .bg-white {
+            background-color: #ffffff;
+        }
+        
+        .bg-gray-50 {
+            background-color: #f8fafc;
+        }
+        
+        /* Softer text colors */
+        .text-gray-700 {
+            color: #475569;
+        }
+        
+        .text-gray-600 {
+            color: #64748b;
+        }
+        
+        .text-gray-800 {
+            color: #1e293b;
+        }
+    </style>
+    
+    <!-- Force dark mode always -->
+    <script>
+        (function() {
+            document.documentElement.classList.add('dark-mode');
+            // Body might not exist yet, so wait for DOM
+            if (document.body) {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.addEventListener('DOMContentLoaded', function() {
+                    document.body.classList.add('dark-mode');
+                });
+            }
+        })();
+    </script>
+</head>
+    <body class="dark-mode bg-gray-900" style="background-color: #0f172a; opacity: 1; visibility: visible;">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <!-- Navigation -->
+    <nav class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-md shadow-lg sticky top-0 z-50 animate-fade-in">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 rounded-full logo-placeholder border-2 border-indigo-600 flex-shrink-0 group-hover:scale-110 transition-transform duration-500 group-hover:rotate-12">
+                        <span class="text-lg">TD</span>
+                    </div>
+                    <h1 class="text-xl md:text-2xl font-bold gradient-text group-hover:scale-105 transition-transform duration-300">The Deshbhakt</h1>
+                </a>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex space-x-6" id="desktopMenu">
+                        <a href="#home" class="nav-link relative text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 font-medium group">
+                            <span class="relative z-10">Home</span>
+                            <span class="absolute inset-0 bg-indigo-100 dark:bg-indigo-900 scale-0 group-hover:scale-100 rounded-lg transition-transform duration-300 origin-center -z-10"></span>
+                        </a>
+                        <a href="#youtube" class="nav-link relative text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 font-medium group">
+                            <span class="relative z-10 flex items-center">
+                                <i class="fab fa-youtube mr-1 group-hover:animate-bounce-slow"></i>
+                                YouTube
+                            </span>
+                            <span class="absolute inset-0 bg-indigo-100 dark:bg-indigo-900 scale-0 group-hover:scale-100 rounded-lg transition-transform duration-300 origin-center -z-10"></span>
+                        </a>
+                        <a href="#membership" class="nav-link relative text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 font-medium group">
+                            <span class="relative z-10 flex items-center">
+                                <i class="fas fa-crown mr-1 group-hover:animate-bounce-slow"></i>
+                                Membership
+                            </span>
+                            <span class="absolute inset-0 bg-indigo-100 dark:bg-indigo-900 scale-0 group-hover:scale-100 rounded-lg transition-transform duration-300 origin-center -z-10"></span>
+                        </a>
+                        <a href="#about" class="nav-link relative text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 font-medium group">
+                            <span class="relative z-10 flex items-center">
+                                <i class="fas fa-info-circle mr-1 group-hover:animate-bounce-slow"></i>
+                                About
+                            </span>
+                            <span class="absolute inset-0 bg-indigo-100 dark:bg-indigo-900 scale-0 group-hover:scale-100 rounded-lg transition-transform duration-300 origin-center -z-10"></span>
+                        </a>
+                        <a href="#videos" class="nav-link relative text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 font-medium group">
+                            <span class="relative z-10 flex items-center">
+                                <i class="fas fa-video mr-1 group-hover:animate-bounce-slow"></i>
+                                Videos
+                            </span>
+                            <span class="absolute inset-0 bg-indigo-100 dark:bg-indigo-900 scale-0 group-hover:scale-100 rounded-lg transition-transform duration-300 origin-center -z-10"></span>
+                        </a>
+                    </div>
+                    <button class="md:hidden text-gray-300" id="mobileMenuBtn">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+                <div class="md:hidden fixed top-16 left-0 right-0 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-2xl hidden flex-col space-y-2 p-6 z-40" id="mobileMenu">
+                    <a href="#home" class="mobile-menu-item text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 py-3 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 flex items-center group">
+                        <i class="fas fa-home mr-3 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-medium">Home</span>
+                    </a>
+                    <a href="#youtube" class="mobile-menu-item text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 py-3 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 flex items-center group">
+                        <i class="fab fa-youtube mr-3 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-medium">YouTube</span>
+                    </a>
+                    <a href="#membership" class="mobile-menu-item text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 py-3 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 flex items-center group">
+                        <i class="fas fa-crown mr-3 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-medium">Membership</span>
+                    </a>
+                    <a href="#about" class="mobile-menu-item text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 py-3 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 flex items-center group">
+                        <i class="fas fa-info-circle mr-3 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-medium">About</span>
+                    </a>
+                    <a href="#videos" class="mobile-menu-item text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 py-3 px-4 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 flex items-center group">
+                        <i class="fas fa-video mr-3 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-medium">Videos</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - MINIMAL -->
+    <section id="home" class="gradient-bg py-32 md:py-40">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-6xl sm:text-7xl md:text-8xl font-bold mb-8 text-white tracking-tight whitespace-nowrap" style="white-space: nowrap; text-align: center;">
+                    The Deshbhakt
+                </h1>
+                <p class="text-xl md:text-2xl mb-12 text-gray-600 dark:text-gray-400 font-normal max-w-2xl mx-auto">
+                    Political Satire That Matters
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                    <a href="https://www.youtube.com/@thedeshbhakt" target="_blank" class="border-2 border-gray-400 dark:border-gray-500 text-gray-700 dark:text-gray-300 px-10 py-4 rounded-md font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        YouTube
+                    </a>
+                    <a href="https://www.patreon.com/thedeshbhakt/membership" target="_blank" class="bg-indigo-600 dark:bg-indigo-500 text-white px-10 py-4 rounded-md font-semibold hover:bg-indigo-700 dark:hover:bg-indigo-600 transition-all duration-300 shadow-md hover:shadow-xl transform hover:scale-105 border-2 border-indigo-600 dark:border-indigo-500">
+                        Membership
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube Stats Section -->
+    <section id="youtube" class="py-20 md:py-32 bg-gradient-to-b from-white to-gray-50 dark:bg-gray-900 scroll-animate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text animate-flip-in">YouTube Statistics</h2>
+                <p class="text-gray-600 dark:text-gray-400 text-lg flex items-center justify-center gap-2">
+                    <span class="live-indicator"></span>
+                    Live real-time channel insights and performance
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Subscribers Card -->
+                <div class="bg-gradient-to-br from-red-500 to-red-600 rounded-xl p-6 text-white shadow-xl card-hover stat-card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="flex items-center justify-between mb-4 relative z-10">
+                        <i class="fab fa-youtube text-4xl animate-bounce-slow"></i>
+                        <span class="text-sm bg-red-700 px-3 py-1 rounded-full pulse-animation">LIVE</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 counter-number relative z-10" data-target="6250000">0</h3>
+                    <p class="text-red-100 relative z-10">Subscribers</p>
+                    <div class="mt-4 pt-4 border-t border-red-400 relative z-10">
+                        <p class="text-sm text-red-100 flex items-center">
+                            <i class="fas fa-arrow-up mr-2 text-green-300"></i>
+                            Growing daily
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Views Card -->
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white shadow-xl card-hover stat-card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="flex items-center justify-between mb-4 relative z-10">
+                        <i class="fas fa-eye text-4xl animate-pulse-slow"></i>
+                        <i class="fas fa-fire text-orange-300 animate-bounce-slow"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 counter-number relative z-10" data-target="988500000">0</h3>
+                    <p class="text-blue-100 relative z-10">Total Views</p>
+                    <div class="mt-4 pt-4 border-t border-blue-400 relative z-10">
+                        <p class="text-sm text-blue-100 flex items-center">
+                            <i class="fas fa-chart-line mr-2 text-green-300"></i>
+                            All-time views
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Videos Card -->
+                <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white shadow-xl card-hover stat-card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="flex items-center justify-between mb-4 relative z-10">
+                        <i class="fas fa-play-circle text-4xl animate-spin-slow"></i>
+                        <span class="text-xs bg-green-700 px-2 py-1 rounded">Weekly</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 counter-number relative z-10" data-target="670">0</h3>
+                    <p class="text-green-100 relative z-10">Videos Published</p>
+                    <div class="mt-4 pt-4 border-t border-green-400 relative z-10">
+                        <p class="text-sm text-green-100 flex items-center">
+                            <i class="fas fa-upload mr-2 text-yellow-300"></i>
+                            Regular uploads
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Stats -->
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-lg scroll-animate">
+                <h3 class="text-2xl font-bold mb-6 text-center text-gray-800 dark:text-gray-200">Channel Performance Metrics</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white dark:bg-gray-700 rounded-lg p-6 shadow-md card-hover">
+                        <div class="flex items-center mb-3">
+                            <div class="bg-indigo-50 dark:bg-indigo-900 p-3 rounded-lg mr-3">
+                                <i class="fas fa-users text-indigo-600 dark:text-indigo-300"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Avg. Views/Video</p>
+                                <p class="text-xl font-bold text-gray-800 dark:text-gray-100">1.48M</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-700 rounded-lg p-6 shadow-md card-hover">
+                        <div class="flex items-center mb-3">
+                            <div class="bg-blue-50 dark:bg-blue-900 p-3 rounded-lg mr-3">
+                                <i class="fas fa-thumbs-up text-blue-600 dark:text-blue-300"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Engagement Rate</p>
+                                <p class="text-xl font-bold text-gray-800 dark:text-gray-100">8.5%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-700 rounded-lg p-6 shadow-md card-hover">
+                        <div class="flex items-center mb-3">
+                            <div class="bg-green-50 dark:bg-green-900 p-3 rounded-lg mr-3">
+                                <i class="fas fa-clock text-green-600 dark:text-green-300"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Watch Time</p>
+                                <p class="text-xl font-bold text-gray-800 dark:text-gray-100">50M hrs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Pricing Section -->
+    <section id="membership" class="py-20 md:py-32 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 scroll-animate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 scroll-animate">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Membership Plans</h2>
+                <p class="text-gray-600 dark:text-gray-400 text-lg mb-6">Support independent journalism and unlock exclusive perks</p>
+                <div class="flex items-center justify-center gap-3 flex-wrap bg-gray-50 dark:bg-gray-800 p-4 rounded-xl border-2 border-gray-200 dark:border-gray-700">
+                    <span class="text-gray-700 dark:text-gray-300 font-medium">Monthly</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" class="sr-only peer" id="annualToggle">
+                        <div class="w-16 h-8 bg-gray-300 dark:bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-1 after:left-[6px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-green-600"></div>
+                        <span class="ml-3 text-gray-700 dark:text-gray-300 font-medium">Annual 
+                            <span class="inline-block bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold ml-2 animate-pulse-slow">
+                                <i class="fas fa-tag mr-1"></i>Save 10%
+                            </span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <!-- Featured Tier -->
+                <div class="lg:col-span-3 bg-gradient-to-br from-indigo-600 to-purple-700 rounded-3xl shadow-2xl p-8 text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -mr-32 -mt-32"></div>
+                    <div class="relative z-10">
+                        <div class="flex flex-col md:flex-row items-center justify-between">
+                            <div class="mb-6 md:mb-0">
+                                <span class="bg-yellow-400 text-indigo-900 px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block">⭐ MOST POPULAR</span>
+                                <h3 class="text-3xl md:text-4xl font-bold mb-2">ADVANCED LEVEL</h3>
+                                <p class="text-xl text-purple-100 mb-4">Dabangg Desh Bhakt!</p>
+                                <div class="flex items-baseline gap-2 mb-4">
+                                    <span class="text-5xl font-bold">$10</span>
+                                    <span class="text-xl text-purple-200">/month</span>
+                                </div>
+                            </div>
+                            <div class="text-center md:text-right">
+                                <a href="https://www.patreon.com/thedeshbhakt/membership" target="_blank" class="inline-block bg-white text-indigo-600 px-10 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 transition shadow-xl transform hover:scale-105">
+                                    Join Now <i class="fas fa-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4 mt-6">
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-yellow-300 text-xl mr-3 mt-1"></i>
+                                <span>First right to ask questions to celebs/guests</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-yellow-300 text-xl mr-3 mt-1"></i>
+                                <span>Vote on Videos/Issues/Direction</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-yellow-300 text-xl mr-3 mt-1"></i>
+                                <span>Priority response to Patreon Messages</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-yellow-300 text-xl mr-3 mt-1"></i>
+                                <span>PLUS all previous benefits + Discord access</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 membership-grid">
+                <!-- BASIC LEVEL -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 membership-card card-hover relative border border-gray-200 dark:border-gray-700">
+                    <div class="text-center mb-6">
+                        <div class="bg-indigo-100 dark:bg-indigo-900 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-indigo-600 dark:text-indigo-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">BASIC LEVEL</h3>
+                        <p class="text-sm text-gray-600 mb-4">Mai Bhi Desh Bhakt!</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-gray-800">$3</span>
+                        <span class="text-gray-600 text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-6 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-gray-700">Access to members only Deshbhakt Discord server</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-gray-700">Members only Podcast - Not the 9pm News</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-gray-700">Patreon-only posts & behind the scenes</span>
+                        </li>
+                        <li class="flex items-center mt-3 pt-3 border-t border-gray-200">
+                            <i class="fab fa-discord text-indigo-600 mr-2"></i>
+                            <span class="text-xs text-gray-600">Discord access</span>
+                        </li>
+                    </ul>
+                    <a href="https://www.patreon.com/thedeshbhakt/membership" target="_blank" class="block w-full bg-gray-800 text-white py-3 rounded-lg font-semibold hover:bg-gray-900 transition text-center text-sm">
+                        Join
+                    </a>
+                </div>
+
+                <!-- INTERMEDIATE LEVEL -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 membership-card card-hover relative border-2 border-indigo-200 dark:border-indigo-700">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-indigo-600 text-white px-3 py-1 rounded-full text-xs font-bold">Popular</span>
+                    </div>
+                    <div class="text-center mb-6 mt-2">
+                        <div class="bg-indigo-100 dark:bg-indigo-900 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-indigo-600 dark:text-indigo-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">INTERMEDIATE LEVEL</h3>
+                        <p class="text-sm text-gray-600 mb-4">Pukka Desh Bhakt!</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-gray-800">$6</span>
+                        <span class="text-gray-600 text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-6 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-gray-700">Chat/Give feedback with Patreon chat feature</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-gray-700">Access codes to exclusive Deshbhakt Livestreams</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-gray-700 font-semibold">PLUS - all previous tier benefits</span>
+                        </li>
+                        <li class="flex items-center mt-3 pt-3 border-t border-gray-200">
+                            <i class="fab fa-discord text-indigo-600 mr-2"></i>
+                            <span class="text-xs text-gray-600">Discord access</span>
+                        </li>
+                    </ul>
+                    <a href="https://www.patreon.com/thedeshbhakt/membership" target="_blank" class="block w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition text-center text-sm">
+                        Join
+                    </a>
+                </div>
+
+
+                <!-- PRO LEVEL -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 membership-card card-hover relative border border-gray-200 dark:border-gray-700">
+                    <div class="absolute -top-3 right-3">
+                        <span class="bg-indigo-600 text-white px-2 py-1 rounded text-xs font-bold">Limited</span>
+                    </div>
+                    <div class="text-center mb-6 mt-2">
+                        <div class="bg-indigo-100 dark:bg-indigo-900 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-edit text-indigo-600 dark:text-indigo-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">PRO LEVEL</h3>
+                        <p class="text-sm text-gray-600 mb-4">Editor Desh Bhakt!</p>
+                        <p class="text-xs text-red-600 font-semibold">183 remaining</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-gray-800">$30</span>
+                        <span class="text-gray-600 text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-2 mb-6 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Team involvement</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Story suggestions</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Video critiques</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-gray-700 dark:text-gray-300 font-semibold">All previous tiers</span>
+                        </li>
+                    </ul>
+                    <a href="https://www.patreon.com/thedeshbhakt/membership" target="_blank" class="block w-full bg-orange-600 text-white py-3 rounded-lg font-semibold hover:bg-orange-700 transition text-center shine-effect">
+                        Join Now
+                    </a>
+                </div>
+
+                <!-- EXCLUSIVE LEVEL -->
+                <div class="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl shadow-2xl p-6 membership-card card-hover relative border-4 border-indigo-400">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-white text-indigo-600 px-3 py-1 rounded-full text-xs font-bold">EXCLUSIVE</span>
+                    </div>
+                    <div class="absolute -top-3 right-3">
+                        <span class="bg-white text-indigo-600 px-2 py-1 rounded text-xs font-bold">78 left</span>
+                    </div>
+                    <div class="text-center mb-6 mt-2">
+                        <div class="bg-white bg-opacity-20 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm">
+                            <i class="fas fa-crown text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">EXCLUSIVE LEVEL</h3>
+                        <p class="text-sm text-yellow-100 mb-4">Ultimate Desh Bhakt!</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-white">$99</span>
+                        <span class="text-purple-100 text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-2 mb-6 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-yellow-100 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-white">WhatsApp group access</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-yellow-100 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-white">Physical meetups</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-yellow-100 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-white">Show credits</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-yellow-100 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-white">Monthly video calls</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-yellow-100 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-white font-bold">All benefits included</span>
+                        </li>
+                    </ul>
+                    <a href="https://www.patreon.com/thedeshbhakt/membership" target="_blank" class="block w-full bg-white text-orange-600 py-3 rounded-lg font-bold hover:bg-yellow-50 transition shadow-xl text-center shine-effect">
+                        Join VIP Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Annual Plans Discount - More Visible -->
+            <div class="mt-12 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900 dark:to-emerald-900 border-2 border-green-500 dark:border-green-400 rounded-xl p-8 text-center scroll-animate shadow-lg">
+                <div class="flex items-center justify-center mb-3">
+                    <i class="fas fa-gift text-green-600 dark:text-green-400 text-3xl mr-3 animate-bounce-slow"></i>
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100">
+                        Save 10% with Annual Billing!
+                    </h3>
+                </div>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-4">
+                    Pay annually and get better value on all membership plans
+                </p>
+                <div class="inline-block bg-green-600 text-white px-6 py-2 rounded-full font-semibold">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    Switch to Annual Above
+                </div>
+            </div>
+
+            <!-- Merch Section -->
+            <div class="mt-16 bg-gradient-to-r from-indigo-600 to-purple-700 rounded-2xl p-8 shadow-2xl text-center text-white scroll-animate">
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">Buy Deshbhakt Merch!</h3>
+                <p class="text-xl mb-6 text-indigo-100">Show your support with exclusive merchandise</p>
+                <a href="https://kadakmerch.com/collections/thedeshbhakt" target="_blank" class="inline-block bg-white text-indigo-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-50 shadow-lg hover:shadow-xl shine-effect">
+                    <i class="fas fa-shopping-bag mr-2"></i> Shop Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos" class="py-20 bg-gradient-to-b from-white to-gray-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 scroll-animate">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Latest Videos</h2>
+                <p class="text-gray-600 dark:text-gray-400 text-lg">Watch the latest content from The Deshbhakt</p>
+            </div>
+            
+            <div id="videos-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Loading placeholder -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden animate-pulse">
+                    <div class="w-full h-48 bg-gray-300 dark:bg-gray-700"></div>
+                    <div class="p-4">
+                        <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded mb-2"></div>
+                        <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded w-3/4"></div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden animate-pulse">
+                    <div class="w-full h-48 bg-gray-300 dark:bg-gray-700"></div>
+                    <div class="p-4">
+                        <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded mb-2"></div>
+                        <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded w-3/4"></div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden animate-pulse">
+                    <div class="w-full h-48 bg-gray-300 dark:bg-gray-700"></div>
+                    <div class="p-4">
+                        <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded mb-2"></div>
+                        <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded w-3/4"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button id="load-more-btn" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition shine-effect">
+                    <i class="fas fa-plus-circle mr-2"></i> Load More Videos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-32 bg-gray-50 dark:from-gray-800 dark:to-gray-900 scroll-animate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text animate-slide-in-left">About The Deshbhakt</h2>
+                    <p class="text-gray-700 dark:text-gray-300 text-lg mb-4 animate-slide-in-left delay-200">
+                        The Deshbhakt is a leading political satirist known for fearless commentary and sharp wit. 
+                        With millions of followers across platforms, he brings a unique perspective to current affairs 
+                        and political discourse.
+                    </p>
+                    <p class="text-gray-700 dark:text-gray-300 text-lg mb-6 animate-slide-in-left delay-300">
+                        Through humor and insight, The Deshbhakt challenges narratives, questions authority, 
+                        and empowers citizens to think critically about the world around them.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://www.youtube.com/@thedeshbhakt" target="_blank" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition">
+                            <i class="fab fa-youtube mr-2"></i> YouTube
+                        </a>
+                        <a href="https://x.com/thedeshbhakt" target="_blank" class="bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition">
+                            <i class="fab fa-x-twitter mr-2"></i> Twitter/X
+                        </a>
+                        <a href="https://instagram.com/akashbanerjee.in" target="_blank" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg hover:from-purple-700 hover:to-pink-700 transition">
+                            <i class="fab fa-instagram mr-2"></i> Instagram
+                        </a>
+                        <a href="https://www.patreon.com/thedeshbhakt/membership" target="_blank" class="bg-orange-600 text-white px-6 py-3 rounded-lg hover:bg-orange-700 transition">
+                            <i class="fab fa-patreon mr-2"></i> Patreon
+                        </a>
+                        <a href="https://kadakmerch.com/collections/thedeshbhakt" target="_blank" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
+                            <i class="fas fa-shopping-bag mr-2"></i> Buy Merch
+                        </a>
+                        <a href="mailto:contact@thedeshbhakt.in" class="bg-gray-700 text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition">
+                            <i class="fas fa-envelope mr-2"></i> Contact
+                        </a>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <!-- Akash Banerjee Photo Frame -->
+                    <div class="relative animate-slide-in-right">
+                        <div class="flex flex-col items-center">
+                            <!-- Circular Photo with Elegant Frame -->
+                            <div class="relative mb-6 photo-frame-container">
+                                <!-- Outer Glow Ring -->
+                                <div class="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-500 opacity-75 blur-xl animate-pulse"></div>
+                                
+                                <!-- Photo Container -->
+                                <div class="relative w-64 h-64 md:w-72 md:h-72 rounded-full overflow-hidden border-8 border-white dark:border-gray-800 shadow-2xl transform transition-all duration-500 hover:scale-105 hover:shadow-indigo-500/50">
+                                    <!-- Inner Glow -->
+                                    <div class="absolute inset-0 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-600/20 pointer-events-none"></div>
+                                    
+                                    <!-- Photo -->
+                                    <img src="akash-photo.jpg" alt="Akash Banerjee - The Deshbhakt" 
+                                         class="w-full h-full object-cover object-center"
+                                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'400\' viewBox=\'0 0 400 400\'%3E%3Cdefs%3E%3ClinearGradient id=\'bg\' x1=\'0%25\' y1=\'0%25\' x2=\'100%25\' y2=\'100%25\'%3E%3Cstop offset=\'0%25\' style=\'stop-color:%23a78bfa;stop-opacity:1\' /%3E%3Cstop offset=\'100%25\' style=\'stop-color:%239865f6;stop-opacity:1\' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill=\'url(%23bg)\' width=\'400\' height=\'400\'/%3E%3Ccircle cx=\'200\' cy=\'150\' r=\'60\' fill=\'%23ffffff\' opacity=\'0.3\'/%3E%3Cpath d=\'M140 150 Q140 130 150 130 Q160 130 160 150\' fill=\'%23ffffff\' opacity=\'0.3\'/%3E%3Cpath d=\'M240 150 Q240 130 250 130 Q260 130 260 150\' fill=\'%23ffffff\' opacity=\'0.3\'/%3E%3Cpath d=\'M170 200 Q200 220 230 200\' stroke=\'%23ffffff\' stroke-width=\'3\' fill=\'none\' opacity=\'0.3\'/%3E%3Ctext x=\'200\' y=\'280\' font-family=\'Arial\' font-size=\'32\' font-weight=\'bold\' fill=\'white\' text-anchor=\'middle\'%3EAkash Banerjee%3C/text%3E%3Ctext x=\'200\' y=\'320\' font-family=\'Arial\' font-size=\'20\' fill=\'%23fbbf24\' text-anchor=\'middle\'%3EThe Deshbhakt%3C/text%3E%3C/svg%3E'">
+                                </div>
+                                
+                                <!-- Decorative Rings -->
+                                <div class="absolute -inset-2 rounded-full border-2 border-indigo-400/30 animate-spin-slow pointer-events-none"></div>
+                                <div class="absolute -inset-4 rounded-full border border-purple-400/20 pointer-events-none"></div>
+                            </div>
+                            
+                            <!-- Name Badge -->
+                            <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-2xl px-8 py-4 shadow-xl transform transition-all duration-300 hover:scale-105">
+                                <h4 class="text-white font-bold text-2xl text-center mb-1">Akash Banerjee</h4>
+                                <p class="text-indigo-100 text-center text-sm font-medium">Political Satirist & Journalist</p>
+                                <div class="flex justify-center mt-3 space-x-2">
+                                    <div class="w-2 h-2 rounded-full bg-yellow-300 animate-pulse"></div>
+                                    <div class="w-2 h-2 rounded-full bg-yellow-300 animate-pulse delay-150"></div>
+                                    <div class="w-2 h-2 rounded-full bg-yellow-300 animate-pulse delay-300"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Why Join Card -->
+                    <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 shadow-2xl">
+                        <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-4 flex items-center">
+                                <i class="fas fa-crown mr-2 text-yellow-300"></i>
+                                Why Join?
+                            </h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle mr-3 text-yellow-300"></i>
+                                    <span>Exclusive content not available elsewhere</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle mr-3 text-yellow-300"></i>
+                                    <span>Support independent journalism</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle mr-3 text-yellow-300"></i>
+                                    <span>Be part of an engaged community</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle mr-3 text-yellow-300"></i>
+                                    <span>Get early access to new content</span>
+                                </li>
+                            </ul>
+                            <a href="https://www.patreon.com/thedeshbhakt/membership" target="_blank" 
+                               class="block mt-6 bg-white text-indigo-600 text-center py-3 rounded-lg font-bold hover:bg-yellow-50 transition">
+                                Join Now <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonials Section -->
+            <div class="mt-20 scroll-animate">
+                <h3 class="text-3xl md:text-4xl font-bold mb-8 text-center gradient-text">What Our Members Say</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center mr-3">
+                                <i class="fas fa-user text-indigo-600 dark:text-indigo-300"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Rahul Sharma</h4>
+                                <div class="text-yellow-500 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 italic">"The Deshbhakt provides the most honest political commentary. The membership perks are totally worth it!"</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-3">Premium Member</p>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center mr-3">
+                                <i class="fas fa-user text-purple-600 dark:text-purple-300"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Priya Patel</h4>
+                                <div class="text-yellow-500 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 italic">"Sharp wit and fearless journalism! The behind-the-scenes content is amazing. Highly recommended!"</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-3">VIP Member</p>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center mr-3">
+                                <i class="fas fa-user text-green-600 dark:text-green-300"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Amit Kumar</h4>
+                                <div class="text-yellow-500 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 italic">"Best decision ever! The community is engaging and Akash's insights are always on point. Love it!"</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-3">Basic Member</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Navigation Bar (Mobile) -->
+    <nav class="bottom-nav">
+        <div class="max-w-7xl mx-auto px-2 flex justify-around items-center">
+            <a href="#home" class="bottom-nav-item" data-nav="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#youtube" class="bottom-nav-item" data-nav="youtube">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube</span>
+            </a>
+            <a href="#membership" class="bottom-nav-item" data-nav="membership">
+                <i class="fas fa-crown"></i>
+                <span>Membership</span>
+            </a>
+            <a href="#videos" class="bottom-nav-item" data-nav="videos">
+                <i class="fas fa-video"></i>
+                <span>Videos</span>
+            </a>
+            <a href="#about" class="bottom-nav-item" data-nav="about">
+                <i class="fas fa-info-circle"></i>
+                <span>About</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-black text-white py-12 scroll-animate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 rounded-full logo-placeholder border-2 border-indigo-600 flex-shrink-0">
+                            <span class="text-lg">TD</span>
+                        </div>
+                        <h3 class="text-xl font-bold">The Deshbhakt</h3>
+                    </div>
+                    <p class="text-gray-400 mb-2">Political satire that matters. Truth through humor.</p>
+                    <p class="text-gray-500 text-sm">India • Joined Aug 2007</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#youtube" class="hover:text-white transition">YouTube</a></li>
+                        <li><a href="#membership" class="hover:text-white transition">Membership</a></li>
+                        <li><a href="#about" class="hover:text-white transition">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Membership & Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="https://www.patreon.com/thedeshbhakt/membership" target="_blank" class="hover:text-white transition">Become a Patreon Member</a></li>
+                        <li><a href="https://kadakmerch.com/collections/thedeshbhakt" target="_blank" class="hover:text-white transition">Buy Deshbhakt Merch</a></li>
+                        <li><a href="mailto:contact@thedeshbhakt.in" class="hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://www.youtube.com/@thedeshbhakt" target="_blank" class="text-gray-400 hover:text-red-500 transition"><i class="fab fa-youtube text-2xl"></i></a>
+                        <a href="https://x.com/thedeshbhakt" target="_blank" class="text-gray-400 hover:text-white transition"><i class="fab fa-x-twitter text-2xl"></i></a>
+                        <a href="https://instagram.com/akashbanerjee.in" target="_blank" class="text-gray-400 hover:text-pink-500 transition"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="https://www.patreon.com/thedeshbhakt/membership" target="_blank" class="text-gray-400 hover:text-orange-500 transition"><i class="fab fa-patreon text-2xl"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-400 text-sm mb-2">Email:</p>
+                        <a href="mailto:contact@thedeshbhakt.in" class="text-gray-400 hover:text-white transition text-sm">contact@thedeshbhakt.in</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                    <p class="text-gray-400">&copy; 2024 The Deshbhakt. All rights reserved.</p>
+                    
+                    <!-- QR Code Section -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-lg border border-gray-700">
+                            <img id="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.youtube.com/@thedeshbhakt&color=ffffff&bgcolor=1e293b" alt="QR Code" class="w-36 h-36 mx-auto">
+                        </div>
+                        <p class="mt-3 text-sm text-gray-400">Scan to visit YouTube channel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Smooth Scroll & Mobile Menu -->
+    <script>
+        // Dark mode is always enabled - no toggle needed
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('dark-mode');
+            console.log('✅ Dark mode enabled');
+        });
+
+        // Smooth Scroll - ENHANCED & FIXED
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle all navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    
+                    // Skip if it's just "#"
+                    if (href === '#' || !href) {
+                        return;
+                    }
+                    
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const target = document.querySelector(href);
+                    if (target) {
+                        // Close mobile menu if open
+                        const mobileMenu = document.getElementById('mobileMenu');
+                        if (mobileMenu) {
+                            mobileMenu.classList.add('hidden');
+                            const menuBtn = document.getElementById('mobileMenuBtn');
+                            if (menuBtn) {
+                                const icon = menuBtn.querySelector('i');
+                                if (icon) {
+                                    icon.classList.remove('fa-times');
+                                    icon.classList.add('fa-bars');
+                                }
+                            }
+                        }
+                        
+                        // Calculate offset for sticky nav
+                        const navHeight = document.querySelector('nav')?.offsetHeight || 80;
+                        const targetPosition = target.offsetTop - navHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Update active bottom nav item
+                        setTimeout(() => {
+                            const navItem = document.querySelector(`.bottom-nav-item[href="${href}"]`);
+                            if (navItem) {
+                                document.querySelectorAll('.bottom-nav-item').forEach(item => item.classList.remove('active'));
+                                navItem.classList.add('active');
+                            }
+                        }, 100);
+                    } else {
+                        console.warn('Target not found:', href);
+                    }
+                });
+            });
+            
+            console.log('✅ Navigation links initialized!');
+        });
+        
+        // Highlight active bottom nav item on scroll
+        function updateActiveNavItem() {
+            const sections = ['home', 'youtube', 'membership', 'videos', 'about'];
+            const scrollPosition = window.scrollY + 150;
+            
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const offsetTop = element.offsetTop;
+                    const offsetBottom = offsetTop + element.offsetHeight;
+                    
+                    if (scrollPosition >= offsetTop && scrollPosition < offsetBottom) {
+                        document.querySelectorAll('.bottom-nav-item').forEach(item => item.classList.remove('active'));
+                        const navItem = document.querySelector(`.bottom-nav-item[href="#${section}"]`);
+                        if (navItem) navItem.classList.add('active');
+                    }
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveNavItem);
+        updateActiveNavItem(); // Initial check
+
+        // Mobile menu toggle with animation
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', function() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                const icon = this.querySelector('i');
+                
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                    icon.style.transform = 'rotate(90deg)';
+                } else {
+                    icon.style.transform = 'rotate(0deg)';
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                    setTimeout(() => {
+                        mobileMenu.classList.add('hidden');
+                    }, 300);
+                }
+            });
+            
+            // Close menu when clicking on a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.style.transform = 'rotate(0deg)';
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                    setTimeout(() => {
+                        mobileMenu.classList.add('hidden');
+                    }, 300);
+                });
+            });
+        }
+        
+        // Active menu highlighting
+        function updateActiveNavLink() {
+            const sections = ['home', 'youtube', 'membership', 'about'];
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            sections.forEach((sectionId, index) => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 100 && rect.bottom >= 100) {
+                        navLinks.forEach(link => link.classList.remove('active-nav'));
+                        if (navLinks[index]) {
+                            navLinks[index].classList.add('active-nav');
+                        }
+                    }
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveNavLink);
+        updateActiveNavLink();
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add scroll animation to sections
+        const sections = document.querySelectorAll('section');
+        sections.forEach((section, index) => {
+            if (index > 0) { // Skip hero section
+                section.classList.add('scroll-animate');
+                observer.observe(section);
+            }
+        });
+
+        // Annual toggle functionality
+        const annualToggle = document.getElementById('annualToggle');
+        const originalPrices = {
+            'BASIC LEVEL': 3,
+            'INTERMEDIATE LEVEL': 6,
+            'ADVANCED LEVEL': 10,
+            'PRO LEVEL': 30,
+            'EXCLUSIVE LEVEL': 99
+        };
+        
+        if (annualToggle) {
+            annualToggle.addEventListener('change', function() {
+                const membershipCards = document.querySelectorAll('.membership-card');
+                membershipCards.forEach(card => {
+                    const tierElement = card.querySelector('h3');
+                    if (!tierElement) return;
+                    
+                    const tier = tierElement.textContent.trim();
+                    const priceElement = card.querySelector('.text-4xl.font-bold');
+                    if (!priceElement || !originalPrices[tier]) return;
+                    
+                    const originalPrice = originalPrices[tier];
+                    
+                    if (this.checked) {
+                        // Calculate annual price (10% discount)
+                        const annualPrice = (originalPrice * 12 * 0.9 / 12).toFixed(2);
+                        priceElement.textContent = '$' + annualPrice;
+                    } else {
+                        // Reset to original monthly price
+                        priceElement.textContent = '$' + originalPrice;
+                    }
+                });
+            });
+        }
+
+        // Smooth hover animations for interactive elements
+        document.querySelectorAll('a, button').forEach(element => {
+            element.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+
+        // Scroll Progress Bar
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // Number Counter Animation
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000; // 2 seconds
+            const increment = target / (duration / 16); // 60fps
+            let current = 0;
+            
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    if (target >= 1000000) {
+                        element.textContent = (current / 1000000).toFixed(2) + 'M';
+                    } else if (target >= 1000) {
+                        element.textContent = (current / 1000).toFixed(0) + 'K';
+                    } else {
+                        element.textContent = Math.ceil(current);
+                    }
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    if (target >= 1000000) {
+                        element.textContent = (target / 1000000).toFixed(2) + 'M';
+                    } else if (target >= 1000) {
+                        element.textContent = (target / 1000).toFixed(0) + 'K';
+                    } else {
+                        element.textContent = target;
+                    }
+                }
+            };
+            updateCounter();
+        }
+
+        // Observe counters for animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    entry.target.classList.add('counted');
+                    animateCounter(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter-number').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // Parallax Effect
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const scrolled = window.pageYOffset;
+                    document.querySelectorAll('.parallax').forEach(element => {
+                        const speed = element.getAttribute('data-speed') || 0.5;
+                        element.style.transform = `translateY(${scrolled * speed}px)`;
+                    });
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Interactive Cursor Effect
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.1;
+            cursorY += (mouseY - cursorY) * 0.1;
+            
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = mouseX - rect.left - rect.width / 2;
+                const y = mouseY - rect.top - rect.height / 2;
+                
+                if (Math.abs(x) < rect.width / 2 && Math.abs(y) < rect.height / 2) {
+                    const rotateX = (y / rect.height) * 10;
+                    const rotateY = (x / rect.width) * -10;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                } else {
+                    card.style.transform = '';
+                }
+            });
+            
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Ripple Effect on Buttons
+        document.querySelectorAll('a, button').forEach(element => {
+            element.classList.add('ripple');
+            element.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.animation = 'ripple-effect 0.6s ease-out';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple-effect {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            const sections = ['home', 'youtube', 'membership', 'about'];
+            const currentSection = sections.findIndex(section => {
+                const element = document.getElementById(section);
+                const rect = element.getBoundingClientRect();
+                return rect.top >= 0 && rect.top < window.innerHeight / 2;
+            });
+
+            if (e.key === 'ArrowDown' && currentSection < sections.length - 1) {
+                e.preventDefault();
+                document.getElementById(sections[currentSection + 1]).scrollIntoView({ behavior: 'smooth' });
+            } else if (e.key === 'ArrowUp' && currentSection > 0) {
+                e.preventDefault();
+                document.getElementById(sections[currentSection - 1]).scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+
+        // Smooth reveal on scroll with delay
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                document.querySelectorAll('.scroll-animate:not(.animated)').forEach((element, index) => {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.8) {
+                        setTimeout(() => {
+                            element.classList.add('animated');
+                        }, index * 100);
+                    }
+                });
+            }, 50);
+        });
+
+        // Add tilt effect to stat cards and membership cards
+        document.querySelectorAll('.stat-card, .membership-card').forEach(card => {
+            card.classList.add('tilt-card');
+        });
+
+        // Confetti effect on button click
+        function createConfetti(x, y) {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = x + 'px';
+                confetti.style.top = y + 'px';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b'][Math.floor(Math.random() * 4)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '9999';
+                document.body.appendChild(confetti);
+                
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = 5 + Math.random() * 5;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity - 5;
+                
+                let posX = x, posY = y;
+                let opacity = 1;
+                
+                const animate = () => {
+                    posX += vx;
+                    posY += vy + 0.5;
+                    opacity -= 0.02;
+                    
+                    confetti.style.left = posX + 'px';
+                    confetti.style.top = posY + 'px';
+                    confetti.style.opacity = opacity;
+                    
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        confetti.remove();
+                    }
+                };
+                animate();
+            }
+        }
+
+        // Add confetti to membership buttons
+        document.querySelectorAll('a[href*="patreon"]').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                createConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            });
+        });
+
+
+        // Shake animation on error or important actions
+        function shakeElement(element) {
+            element.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 500);
+        }
+
+        // Add shake animation CSS
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+
+        // Add loading animation to cards
+        document.querySelectorAll('.membership-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            setTimeout(() => {
+                card.style.transition = 'opacity 0.6s ease-out';
+                card.style.opacity = '1';
+            }, index * 150);
+        });
+
+        // Easter egg: Konami code
+        let konamiCode = [];
+        const konamiSequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65]; // ↑↑↓↓←→←→BA
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.keyCode);
+            if (konamiCode.length > 10) konamiCode.shift();
+            if (konamiCode.join(',') === konamiSequence.join(',')) {
+                document.body.style.animation = 'rainbow 2s infinite';
+                setTimeout(() => {
+                    document.body.style.animation = '';
+                    alert('🎉 You found the secret! Enjoy 10% off with code: DESHBHAKT10');
+                }, 100);
+            }
+        });
+
+        // Rainbow animation for easter egg
+        const rainbowStyle = document.createElement('style');
+        rainbowStyle.textContent = `
+            @keyframes rainbow {
+                0% { filter: hue-rotate(0deg); }
+                100% { filter: hue-rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(rainbowStyle);
+
+        // Celebration animation on scroll to membership section
+        let celebrationTriggered = false;
+        const membershipSection = document.getElementById('membership');
+        const celebrationObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !celebrationTriggered) {
+                    celebrationTriggered = true;
+                    // Trigger subtle celebration
+                    document.querySelectorAll('.membership-card').forEach((card, index) => {
+                        setTimeout(() => {
+                            card.style.transform = 'scale(1.05)';
+                            setTimeout(() => {
+                                card.style.transform = '';
+                            }, 300);
+                        }, index * 100);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+        
+        if (membershipSection) {
+            celebrationObserver.observe(membershipSection);
+        }
+
+        console.log('✨ The Deshbhakt website loaded successfully!');
+        console.log('💡 Try the Konami code for a surprise! ↑↑↓↓←→←→BA');
+    </script>
+    
+    <!-- Main Application -->
+    <script>
+        // Ensure scripts are loaded before initializing
+        console.log('🔍 Checking dependencies...');
+        console.log('CONFIG loaded:', typeof CONFIG !== 'undefined');
+        console.log('YouTubeAPI loaded:', typeof YouTubeAPI !== 'undefined');
+        console.log('DeshbhaktApp loaded:', typeof DeshbhaktApp !== 'undefined');
+        
+        if (typeof CONFIG === 'undefined') {
+            console.error('❌ config.js not loaded!');
+        }
+        if (typeof YouTubeAPI === 'undefined') {
+            console.error('❌ youtube-api.js not loaded!');
+        }
+    </script>
+    
+    <!-- Load JavaScript files with error handling - DISABLED TEMPORARILY -->
+    <script>
+        // Error handler to prevent blocking
+        window.addEventListener('error', function(e) {
+            console.warn('Script error (non-blocking):', e.message);
+            // Prevent page from disappearing
+            if (document.body) {
+                document.body.style.display = 'block';
+                document.body.style.visibility = 'visible';
+                document.body.style.opacity = '1';
+            }
+        }, true);
+    </script>
+    
+    <!-- YouTube API Integration - DISABLED TO FIX DISAPPEARING PAGE -->
+    <!--
+    <script src="config.js" defer onerror="console.warn('config.js failed to load')"></script>
+    <script src="youtube-api.js" defer onerror="console.warn('youtube-api.js failed to load')"></script>
+    <script src="real-time-stats.js" defer onerror="console.warn('real-time-stats.js failed to load')"></script>
+    <script src="advanced-features.js" defer onerror="console.warn('advanced-features.js failed to load')"></script>
+    <script src="animations.js" defer onerror="console.warn('animations.js failed to load')"></script>
+    <script src="interactive.js" defer onerror="console.warn('interactive.js failed to load')"></script>
+    <script src="app.js" defer onerror="console.warn('app.js failed to load')"></script>
+    -->
+    
+    <!-- Ensure page is visible even if scripts fail -->
+    <script>
+        // Make body visible immediately and keep it visible
+        (function() {
+            if (document.body) {
+                document.body.style.opacity = '1';
+                document.body.style.visibility = 'visible';
+                document.body.style.display = 'block';
+            }
+            
+            // Keep checking to ensure content stays visible - CRITICAL
+            setInterval(function() {
+                if (document.body) {
+                    document.body.style.opacity = '1 !important';
+                    document.body.style.visibility = 'visible !important';
+                    document.body.style.display = 'block !important';
+                    // Also check main sections
+                    document.querySelectorAll('section, nav, header').forEach(el => {
+                        el.style.opacity = '1';
+                        el.style.visibility = 'visible';
+                        el.style.display = '';
+                    });
+                }
+            }, 50);
+            
+            console.log('✅ Website loaded and visibility locked!');
+        })();
+    </script>
+</body>
+</html>
+

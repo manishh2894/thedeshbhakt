@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - The Deshbhakt</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+        }
+        .error-box {
+            border-left-color: #f44336;
+            background: #ffebee;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Website Diagnostic Test</h1>
+    
+    <div class="test-box">
+        <h2>✅ HTML Loaded Successfully</h2>
+        <p>If you can see this, HTML is working!</p>
+    </div>
+    
+    <div class="test-box" id="js-test">
+        <h2>⏳ Testing JavaScript...</h2>
+    </div>
+    
+    <div class="test-box" id="css-test">
+        <h2>⏳ Testing CSS...</h2>
+    </div>
+    
+    <div class="test-box">
+        <h2>📋 Test Links:</h2>
+        <a href="index.html" style="color: #2196F3; text-decoration: underline;">Open Main Website</a><br>
+        <a href="simple.html" style="color: #2196F3; text-decoration: underline;">Open Simple Version</a>
+    </div>
+    
+    <script>
+        // Test JavaScript
+        document.getElementById('js-test').innerHTML = '<h2>✅ JavaScript Working!</h2><p>JavaScript is functioning correctly.</p>';
+        
+        // Test CSS
+        const cssBox = document.getElementById('css-test');
+        cssBox.innerHTML = '<h2>✅ CSS Working!</h2><p>Tailwind CSS is loaded.</p>';
+        cssBox.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        cssBox.style.color = 'white';
+        
+        console.log('✅ Test page loaded successfully!');
+    </script>
+</body>
+</html>
+

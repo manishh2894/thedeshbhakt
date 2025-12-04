@@ -1,0 +1,40 @@
+╔══════════════════════════════════════════════════════════════╗
+║          QUICK START - YouTube API Integration              ║
+╚══════════════════════════════════════════════════════════════╝
+
+1️⃣  GET API KEY (5 minutes):
+   → Go to: https://console.developers.google.com/
+   → Create project
+   → Enable "YouTube Data API v3"
+   → Create credentials → API key
+   → Copy the key
+
+2️⃣  ADD API KEY:
+   → Open: /Users/manish/Project/config.js
+   → Replace: YOUR_API_KEY_HERE
+   → With: Your actual API key
+   → Save file
+
+3️⃣  REFRESH WEBSITE:
+   → Open: http://localhost:8000
+   → See real-time stats!
+   → Browse all YouTube videos!
+   → Click to watch on YouTube!
+
+✨ FEATURES YOU GET:
+   ✅ Real-time subscriber count (auto-updates)
+   ✅ Real-time view count (auto-updates)
+   ✅ Real-time video count (auto-updates)
+   ✅ All YouTube videos listed
+   ✅ Click videos to watch on YouTube
+   ✅ Video thumbnails & durations
+   ✅ View counts & upload dates
+   ✅ Load more pagination
+   ✅ Smooth animations
+   ✅ Mobile responsive
+
+🔄 AUTO-REFRESH: Every 5 minutes
+📊 API CALLS: Cached for performance
+🎯 NO BACKEND NEEDED: Pure JavaScript
+
+Need help? Check SETUP_INSTRUCTIONS.md
