@@ -24,8 +24,8 @@ A modern, responsive website for The Deshbhakt - Political Satirist.
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/YOUR_USERNAME/thedeshbhakt-website.git
-cd thedeshbhakt-website
+git clone https://github.com/manishh2894/thedeshbhakt.git
+cd thedeshbhakt
 ```
 
 2. Start a local server:
